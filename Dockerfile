@@ -26,4 +26,5 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD sh -c 'wget -qO- http://localhost:${PORT:-8080}/actuator/health || exit 1'
 
-ENTRYPOINT ["java", "-XX:+UseZGC", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
+# 512 MB bepul cloud tariflarda (masalan Render) OOM bo'lmasligi uchun tejamkor JVM sozlamalari
+ENTRYPOINT ["java", "-XX:+UseSerialGC", "-XX:MaxRAMPercentage=60.0", "-Xss512k", "-jar", "/app/app.jar"]
