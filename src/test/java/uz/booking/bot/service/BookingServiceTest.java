@@ -48,6 +48,7 @@ class BookingServiceTest {
                 30,
                 7,
                 30,
+                "https://stomatologiya-bot.onrender.com",
                 new AppProperties.ClinicProperties("SmileCare", "Toshkent", "+998901234567", "@admin", "")
         );
         bookingService = new BookingService(

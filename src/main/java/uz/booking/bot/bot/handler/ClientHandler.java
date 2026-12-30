@@ -78,7 +78,7 @@ public class ClientHandler {
         sender.sendHtml(
                 message.getChatId(),
                 "🔄 Jarayon bekor qilindi. Asosiy menyudan kerakli bo'limni tanlang:",
-                ReplyKeyboardFactory.mainMenu()
+                ReplyKeyboardFactory.mainMenu(appProperties.webappUrl())
         );
     }
 
@@ -107,7 +107,7 @@ public class ClientHandler {
             sender.sendHtml(
                     chatId,
                     "✅ Telefon raqamingiz saqlandi: <b>" + MessageFormatter.escapeHtml(updated.getPhoneNumber()) + "</b>",
-                    ReplyKeyboardFactory.mainMenu()
+                    ReplyKeyboardFactory.mainMenu(appProperties.webappUrl())
             );
             sendWelcomeMainMenu(chatId, updated.getFullName());
         } catch (IllegalArgumentException ex) {
@@ -199,7 +199,7 @@ public class ClientHandler {
             sender.sendHtml(
                     chatId,
                     "📋 Sizda hozircha faol navbatlar mavjud emas.\n\nYangi navbat olish uchun quyidagi tugmani bosing 👇",
-                    InlineKeyboardFactory.startBookingShortcut()
+                    InlineKeyboardFactory.startBookingShortcut(appProperties.webappUrl())
             );
             return;
         }
@@ -219,7 +219,7 @@ public class ClientHandler {
         sender.sendHtml(
                 chatId,
                 MessageFormatter.servicesListMessage(appProperties.clinic().name(), services),
-                InlineKeyboardFactory.startBookingShortcut()
+                InlineKeyboardFactory.startBookingShortcut(appProperties.webappUrl())
         );
     }
 
@@ -228,14 +228,14 @@ public class ClientHandler {
         sender.sendHtml(
                 chatId,
                 MessageFormatter.contactMessage(appProperties.clinic(), hours),
-                ReplyKeyboardFactory.mainMenu()
+                ReplyKeyboardFactory.mainMenu(appProperties.webappUrl())
         );
     }
 
     private void sendWelcomeMainMenu(Long chatId, String fullName) {
         String text = "Xush kelibsiz, <b>" + MessageFormatter.escapeHtml(fullName) + "</b>! 😊\n\n"
-                + "Kerakli bo'limni tanlang:";
-        sender.sendHtml(chatId, text, ReplyKeyboardFactory.mainMenu());
+                + "Kerakli bo'limni tanlang — <b>Mini App</b> orqali tezroq va qulayroq navbat olishingiz mumkin:";
+        sender.sendHtml(chatId, text, ReplyKeyboardFactory.mainMenu(appProperties.webappUrl()));
     }
 
     public static String buildFullName(org.telegram.telegrambots.meta.api.objects.User tgUser) {

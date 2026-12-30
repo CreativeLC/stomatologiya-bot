@@ -2,6 +2,7 @@ package uz.booking.bot.bot.keyboard;
 
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
+import org.telegram.telegrambots.meta.api.objects.webapp.WebAppInfo;
 import uz.booking.bot.bot.MessageFormatter;
 import uz.booking.bot.entity.Booking;
 import uz.booking.bot.entity.BookingStatus;
@@ -94,9 +95,19 @@ public final class InlineKeyboardFactory {
     }
 
     public static InlineKeyboardMarkup startBookingShortcut() {
-        return new InlineKeyboardMarkup(List.of(
-                List.of(btn("📅 Navbat olish", "bk:start"))
-        ));
+        return startBookingShortcut(null);
+    }
+
+    public static InlineKeyboardMarkup startBookingShortcut(String webappUrl) {
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+        if (webappUrl != null && webappUrl.startsWith("https://")) {
+            rows.add(List.of(InlineKeyboardButton.builder()
+                    .text("🌐 Mini App da ochish")
+                    .webApp(new WebAppInfo(webappUrl))
+                    .build()));
+        }
+        rows.add(List.of(btn("📅 Navbat olish", "bk:start")));
+        return new InlineKeyboardMarkup(rows);
     }
 
     public static InlineKeyboardMarkup cancelMyBooking(Long bookingId) {

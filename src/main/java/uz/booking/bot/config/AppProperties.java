@@ -16,10 +16,15 @@ public record AppProperties(
         @Min(5) int slotStepMinutes,
         @Min(1) int bookingDaysAhead,
         @Min(1) int sessionTtlMinutes,
+        String webappUrl,
         @Valid @NotNull ClinicProperties clinic
 ) {
     public ZoneId zoneId() {
         return ZoneId.of(timezone);
+    }
+
+    public boolean hasWebappUrl() {
+        return webappUrl != null && webappUrl.startsWith("https://");
     }
 
     public record ClinicProperties(

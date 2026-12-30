@@ -57,12 +57,13 @@ app:
   slot-step-minutes: ${SLOT_STEP_MINUTES:30}
   booking-days-ahead: ${BOOKING_DAYS_AHEAD:7}
   session-ttl-minutes: ${SESSION_TTL_MINUTES:30}
+  webapp-url: ${WEBAPP_URL:https://stomatologiya-bot.onrender.com}
   clinic:
-    name: ${CLINIC_NAME:SmileCare Stomatologiya Klinikasi}
-    address: ${CLINIC_ADDRESS:Toshkent sh., Yunusobod tumani, Amir Temur shoh ko'chasi, 45-uy}
-    phone: ${CLINIC_PHONE:+998 90 123 45 67}
-    telegram: ${CLINIC_TELEGRAM:@smilecare_admin}
-    map-url: ${CLINIC_MAP_URL:https://maps.google.com/?q=41.311151,69.279737}
+    name: ${CLINIC_NAME:Stomatologiya Navbat}
+    address: ${CLINIC_ADDRESS:Toshkent, O'zbekiston}
+    phone: ${CLINIC_PHONE:+998 93 357 31 36}
+    telegram: ${CLINIC_TELEGRAM:@stomatologiya_navbat_admin}
+    map-url: ${CLINIC_MAP_URL:https://maps.google.com/?q=41.2647,69.2163}
 
 logging:
   level:

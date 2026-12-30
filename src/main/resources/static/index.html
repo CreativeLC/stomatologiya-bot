@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stomatologiya Navbat</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+    <header class="hero">
+        <div class="hero-icon">🦷</div>
+        <div class="hero-text">
+            <h1 id="clinicName">Stomatologiya Navbat</h1>
+            <p id="userGreeting">Onlayn navbat olish</p>
+        </div>
+    </header>
+
+    <div id="alertBanner" class="alert hidden"></div>
+
+    <!-- TAB 1: NAVBAT OLISH -->
+    <main id="tab-book" class="tab-panel active">
+        <div class="steps" id="stepBar">
+            <div class="step active" data-step="1"><span>1</span> Xizmat</div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2"><span>2</span> Sana</div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3"><span>3</span> Vaqt</div>
+            <div class="step-line"></div>
+            <div class="step" data-step="4"><span>4</span> Tasdiq</div>
+        </div>
+
+        <!-- Step 1: Service -->
+        <section id="step-1" class="step-view active">
+            <h2 class="section-title">Xizmat turini tanlang</h2>
+            <div id="servicesList" class="card-list">
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+            </div>
+        </section>
+
+        <!-- Step 2: Date -->
+        <section id="step-2" class="step-view">
+            <div class="selected-chip" id="chipService"></div>
+            <h2 class="section-title">Sanani tanlang</h2>
+            <div id="datesGrid" class="dates-grid"></div>
+            <div class="step-actions">
+                <button class="btn btn-secondary" onclick="goStep(1)">⬅️ Orqaga</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Time slots -->
+        <section id="step-3" class="step-view">
+            <div class="selected-chip" id="chipServiceDate"></div>
+            <h2 class="section-title">Bo'sh vaqtni tanlang</h2>
+            <div id="slotsGrid" class="slots-grid"></div>
+            <div id="slotsEmpty" class="empty-state hidden">
+                <div class="empty-emoji">😔</div>
+                <p>Bu kunda bo'sh vaqt qolmagan. Boshqa sanani tanlang.</p>
+            </div>
+            <div class="step-actions">
+                <button class="btn btn-secondary" onclick="goStep(2)">⬅️ Boshqa sana</button>
+            </div>
+        </section>
+
+        <!-- Step 4: Confirm -->
+        <section id="step-4" class="step-view">
+            <h2 class="section-title">Navbatni tasdiqlang</h2>
+            <div class="summary-card">
+                <div class="summary-row"><span>🦷 Xizmat</span><strong id="sumService">-</strong></div>
+                <div class="summary-row"><span>📅 Sana</span><strong id="sumDate">-</strong></div>
+                <div class="summary-row"><span>🕐 Vaqt</span><strong id="sumTime">-</strong></div>
+                <div class="summary-row"><span>⏱ Davomiyligi</span><strong id="sumDuration">-</strong></div>
+                <div class="summary-row total"><span>💰 Narxi</span><strong id="sumPrice">-</strong></div>
+            </div>
+
+            <div id="phoneBox" class="phone-card hidden">
+                <label for="phoneInput">📱 Telefon raqamingiz</label>
+                <p class="hint">Admin siz bilan bog'lanishi uchun raqamingizni kiriting:</p>
+                <input id="phoneInput" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+            </div>
+
+            <div class="step-actions column">
+                <button id="confirmBtn" class="btn btn-primary" onclick="submitBooking()">✅ Navbatni tasdiqlash</button>
+                <button class="btn btn-secondary" onclick="goStep(3)">⬅️ Boshqa vaqt tanlash</button>
+            </div>
+        </section>
+
+        <!-- Success screen -->
+        <section id="step-done" class="step-view">
+            <div class="success-card">
+                <div class="success-icon">🎉</div>
+                <h2>Navbat qabul qilindi!</h2>
+                <p class="ticket-badge" id="doneTicket">#0</p>
+                <div class="summary-card compact">
+                    <div class="summary-row"><span>🦷 Xizmat</span><strong id="doneService">-</strong></div>
+                    <div class="summary-row"><span>📅 Sana</span><strong id="doneDate">-</strong></div>
+                    <div class="summary-row"><span>🕐 Vaqt</span><strong id="doneTime">-</strong></div>
+                    <div class="summary-row"><span>📌 Holati</span><strong id="doneStatus">⏳ Kutilmoqda</strong></div>
+                </div>
+                <p class="hint center">Admin tasdiqlagach, Telegram bot orqali xabar yuboramiz.</p>
+                <div class="step-actions column">
+                    <button class="btn btn-primary" onclick="switchTab('bookings')">📋 Mening navbatlarim</button>
+                    <button class="btn btn-secondary" onclick="resetBookingFlow()">➕ Yana navbat olish</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- TAB 2: MENING NAVBATLARIM -->
+    <main id="tab-bookings" class="tab-panel">
+        <h2 class="section-title">Faol navbatlarim</h2>
+        <div id="bookingsList" class="card-list"></div>
+    </main>
+
+    <!-- TAB 3: ALOQA / MANZIL -->
+    <main id="tab-contact" class="tab-panel">
+        <h2 class="section-title">Aloqa va manzil</h2>
+        <div class="info-card">
+            <div class="info-item">
+                <span class="info-label">📍 Manzil</span>
+                <span class="info-value" id="clinicAddress">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">📞 Telefon</span>
+                <a class="info-link" id="clinicPhone" href="#">-</a>
+            </div>
+            <div class="info-item" id="clinicTgRow">
+                <span class="info-label">✈️ Telegram</span>
+                <span class="info-value" id="clinicTelegram">-</span>
+            </div>
+            <a class="btn btn-primary map-btn" id="clinicMapBtn" href="#" target="_blank" rel="noopener">
+                🗺 Xaritada ko'rish
+            </a>
+        </div>
+
+        <h3 class="sub-title">🕐 Ish vaqti</h3>
+        <div id="hoursCard" class="hours-card"></div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="book" onclick="switchTab('book')">
+            <span class="nav-icon">📅</span>
+            <span>Navbat olish</span>
+        </button>
+        <button class="nav-item" data-tab="bookings" onclick="switchTab('bookings')">
+            <span class="nav-icon">📋</span>
+            <span>Navbatlarim</span>
+        </button>
+        <button class="nav-item" data-tab="contact" onclick="switchTab('contact')">
+            <span class="nav-icon">📞</span>
+            <span>Aloqa</span>
+        </button>
+    </nav>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
